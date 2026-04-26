@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hablamos — Онлайн-школа испанского</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700;1,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:    #F5621E;
+  --orange-lt: #FF8C55;
+  --orange-pale:#FFF0E8;
+  --orange-bg: #FFF7F2;
+  --peach:     #FDDDC6;
+  --yellow:    #FFD166;
+  --teal:      #2A9D8F;
+  --teal-lt:   #E8F7F5;
+  --brown:     #3D1F0A;
+  --brown-md:  #7A4010;
+  --white:     #FFFFFF;
+  --grey:      #6B5448;
+  --grey-lt:   #C4A89A;
+  --border:    #F0D5C8;
+
+  --ff-h: 'Fraunces', Georgia, serif;
+  --ff-b: 'DM Sans', system-ui, sans-serif;
+  --ease: cubic-bezier(.25,.46,.45,.94);
+  --r: 20px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff-b);
+  background:var(--orange-bg);
+  color:var(--brown);
+  font-size:15px;font-weight:300;line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:16px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,247,242,.9);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.scrolled{padding:12px 48px}
+.nav-logo{
+  font-family:var(--ff-h);font-size:24px;font-weight:900;font-style:italic;
+  color:var(--brown);text-decoration:none;display:flex;align-items:center;gap:4px;
+}
+.nav-logo em{color:var(--orange);font-style:italic}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:13px;font-weight:400;color:var(--grey);
+  text-decoration:none;letter-spacing:.04em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{
+  background:var(--orange);color:white;
+  padding:11px 26px;border-radius:50px;
+  font-size:13px;font-weight:500;text-decoration:none;
+  transition:background .2s,transform .15s;
+  box-shadow:0 4px 16px rgba(245,98,30,.3);
+}
+.nav-cta:hover{background:#e0521a;transform:translateY(-1px)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--brown);border-radius:2px}
+
+/* ── MOBILE MENU ── */
+.mob-menu{
+  display:none;position:fixed;inset:0;
+  background:rgba(255,247,242,.97);backdrop-filter:blur(16px);
+  z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{
+  font-family:var(--ff-h);font-size:40px;font-weight:900;font-style:italic;
+  color:var(--brown);text-decoration:none;transition:color .2s;
+}
+.mob-menu a:hover{color:var(--orange)}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:28px;cursor:pointer;color:var(--brown)}
+
+/* ══ SECTION HELPERS ══ */
+.s-label{
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.s-label::before{content:'';width:20px;height:2px;background:var(--orange);border-radius:1px}
+.s-h2{
+  font-family:var(--ff-h);
+  font-size:clamp(32px,4vw,52px);
+  font-weight:900;line-height:1.06;letter-spacing:-.02em;
+  margin-bottom:12px;
+}
+.s-h2 em{font-style:italic;color:var(--orange)}
+.s-sub{font-size:15px;color:var(--grey);max-width:460px;line-height:1.7;margin-bottom:44px}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;padding:88px 48px 0;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:48px;
+  position:relative;overflow:hidden;
+}
+/* Волнистый фон */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 40%,rgba(245,98,30,.1) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 50% at 20% 80%,rgba(255,209,102,.15) 0%,transparent 60%);
+  pointer-events:none;
+}
+/* Декоративные точки */
+.hero-dots{
+  position:absolute;top:120px;right:52%;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+  opacity:.35;pointer-events:none;
+}
+.hero-dots span{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--orange);display:block;
+}
+
+.hero-left{position:relative;z-index:1}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--orange-pale);border:1px solid #F5D0BC;
+  border-radius:50px;padding:6px 16px;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);
+  margin-bottom:20px;font-weight:500;
+  animation:fadeUp .5s var(--ease) .1s both;
+}
+.hero-tag::before{content:'🇪🇸';font-size:14px}
+
+.hero-h1{
+  font-family:var(--ff-h);
+  font-size:clamp(44px,5.5vw,76px);
+  font-weight:900;line-height:.98;letter-spacing:-.03em;
+  margin-bottom:22px;
+  animation:fadeUp .6s var(--ease) .2s both;
+}
+.hero-h1 em{font-style:italic;color:var(--orange)}
+.hero-h1 .h1-line{display:block}
+.hero-h1 .h1-under{
+  position:relative;display:inline-block;
+}
+.hero-h1 .h1-under::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;
+  background:var(--yellow);border-radius:2px;
+}
+
+.hero-sub{
+  font-size:16px;color:var(--grey);max-width:400px;line-height:1.75;
+  margin-bottom:36px;
+  animation:fadeUp .6s var(--ease) .3s both;
+}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .4s both}
+.btn-main{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--orange);color:white;
+  padding:15px 30px;border-radius:50px;
+  font-size:14px;font-weight:500;text-decoration:none;
+  box-shadow:0 8px 28px rgba(245,98,30,.35);
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+.btn-main:hover{background:#e0521a;transform:translateY(-2px);box-shadow:0 12px 36px rgba(245,98,30,.45)}
+.btn-out{
+  display:inline-flex;align-items:center;gap:8px;
+  border:2px solid var(--border);color:var(--brown);
+  padding:13px 26px;border-radius:50px;
+  font-size:14px;font-weight:400;text-decoration:none;
+  transition:border-color .2s,background .2s;
+}
+.btn-out:hover{border-color:var(--orange);background:var(--orange-pale)}
+
+.hero-stats{
+  display:flex;gap:32px;
+  margin-top:44px;padding-top:28px;
+  border-top:1px solid var(--border);
+  animation:fadeUp .6s var(--ease) .5s both;
+}
+.h-stat-num{
+  font-family:var(--ff-h);font-size:30px;font-weight:900;
+  color:var(--brown);line-height:1;letter-spacing:-.02em;
+}
+.h-stat-num em{color:var(--orange);font-style:normal}
+.h-stat-lbl{font-size:11px;color:var(--grey-lt);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+/* Персонаж Hero */
+.hero-right{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  animation:fadeUp .7s var(--ease) .3s both;
+}
+.hero-illus{
+  position:relative;width:100%;max-width:480px;
+}
+.hero-illus svg{width:100%;height:auto}
+
+/* Плашки вокруг иллюстрации */
+.hero-bubble{
+  position:absolute;
+  background:white;border-radius:16px;
+  padding:10px 16px;
+  box-shadow:0 8px 32px rgba(61,31,10,.1);
+  font-size:12px;font-weight:500;color:var(--brown);
+  display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+  animation:float 4s ease-in-out infinite;
+}
+.hero-bubble.b1{top:15%;left:-8%;animation-delay:0s}
+.hero-bubble.b2{top:60%;right:-6%;animation-delay:1.5s}
+.hero-bubble.b3{bottom:5%;left:10%;animation-delay:.8s}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.bubble-ico{font-size:18px;flex-shrink:0}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ══ MARQUEE ══ */
+.marquee-wrap{
+  overflow:hidden;padding:14px 0;
+  background:var(--orange);
+}
+.marquee-track{
+  display:flex;animation:marquee 28s linear infinite;white-space:nowrap;
+}
+.m-item{
+  display:inline-flex;align-items:center;gap:18px;
+  padding:0 24px;font-size:12px;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.85);
+}
+.m-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5);flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ ПОЧЕМУ МЫ ══ */
+.why-sec{
+  padding:80px 48px;background:white;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.why-illus{position:relative}
+.why-illus svg{width:100%;max-width:380px;height:auto}
+.why-list{display:flex;flex-direction:column;gap:24px;margin-top:28px}
+.why-item{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:18px 20px;border-radius:14px;
+  background:var(--orange-bg);border:1px solid var(--border);
+  transition:transform .2s,border-color .2s;
+  cursor:default;
+}
+.why-item:hover{transform:translateX(6px);border-color:#F5D0BC}
+.why-ico{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.why-text-title{font-size:14px;font-weight:500;color:var(--brown);margin-bottom:2px}
+.why-text-desc{font-size:12px;color:var(--grey);line-height:1.65}
+
+/* ══ КУРСЫ ══ */
+.courses-sec{padding:80px 48px;background:var(--orange-bg)}
+.courses-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.c-card{
+  background:white;border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 24px;display:flex;flex-direction:column;
+  transition:transform .25s var(--ease),box-shadow .25s;
+}
+.c-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(61,31,10,.1)}
+.c-card.hot{
+  background:var(--orange);border-color:var(--orange);
+  color:white;
+}
+.c-badge{
+  display:inline-block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 12px;border-radius:50px;border:1px solid var(--border);
+  color:var(--grey);margin-bottom:18px;width:fit-content;
+}
+.c-card.hot .c-badge{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8);background:rgba(255,255,255,.15)}
+.c-level{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-lt);margin-bottom:6px}
+.c-card.hot .c-level{color:rgba(255,255,255,.6)}
+.c-name{font-family:var(--ff-h);font-size:22px;font-weight:700;line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}
+.c-desc{font-size:12px;color:var(--grey);line-height:1.7;margin-bottom:18px;flex:1}
+.c-card.hot .c-desc{color:rgba(255,255,255,.75)}
+.c-feats{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.c-feats li{
+  font-size:11px;color:var(--grey);
+  display:flex;align-items:center;gap:8px;line-height:1.5;
+}
+.c-feats li::before{content:'✓';color:var(--orange);font-weight:700;font-size:11px;flex-shrink:0}
+.c-card.hot .c-feats li{color:rgba(255,255,255,.8)}
+.c-card.hot .c-feats li::before{color:var(--yellow)}
+.c-price{display:flex;align-items:baseline;gap:6px;margin-bottom:14px}
+.c-amt{font-family:var(--ff-h);font-size:32px;font-weight:900;letter-spacing:-.02em}
+.c-per{font-size:11px;color:var(--grey-lt)}
+.c-card.hot .c-per{color:rgba(255,255,255,.6)}
+.c-old{font-size:12px;color:var(--grey-lt);text-decoration:line-through;margin-left:4px}
+.btn-c{
+  display:block;text-align:center;
+  background:var(--orange-pale);border:1px solid #F5D0BC;
+  color:var(--orange);padding:12px 20px;border-radius:50px;
+  font-size:13px;font-weight:500;text-decoration:none;
+  transition:background .2s,border-color .2s;
+}
+.btn-c:hover{background:#FDDDC6;border-color:#e8b89a}
+.c-card.hot .btn-c{background:white;border-color:transparent;color:var(--orange)}
+.c-card.hot .btn-c:hover{background:rgba(255,255,255,.9)}
+
+/* ══ КАК РАБОТАЕТ ══ */
+.how-sec{
+  padding:80px 48px;background:white;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.how-illus svg{width:100%;max-width:360px;height:auto}
+.how-steps{display:flex;flex-direction:column;gap:0}
+.h-step{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid var(--border);position:relative;
+}
+.h-step:last-child{border-bottom:none}
+.h-n{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--orange);color:white;
+  font-family:var(--ff-h);font-size:15px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.h-body{}
+.h-title{font-size:14px;font-weight:500;color:var(--brown);margin-bottom:3px}
+.h-desc{font-size:12px;color:var(--grey);line-height:1.65}
+
+/* ══ УЧИТЕЛЯ ══ */
+.teachers-sec{padding:80px 48px;background:var(--orange-bg)}
+.teachers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.t-card{
+  background:white;border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;transition:transform .25s,box-shadow .25s;
+}
+.t-card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(61,31,10,.1)}
+.t-img{
+  height:200px;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:0;overflow:hidden;
+  position:relative;
+}
+.t-img svg{width:auto;height:100%}
+.t-body{padding:20px 22px 24px}
+.t-name{font-family:var(--ff-h);font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:2px}
+.t-role{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;font-weight:500}
+.t-desc{font-size:11px;color:var(--grey);line-height:1.7;margin-bottom:12px}
+.t-tags{display:flex;flex-wrap:wrap;gap:5px}
+.t-tag{font-size:9px;padding:4px 10px;border-radius:50px;border:1px solid var(--border);color:var(--grey);letter-spacing:.04em}
+
+/* ══ ОТЗЫВЫ ══ */
+.reviews-sec{padding:80px 48px;background:white}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.r-card{
+  background:var(--orange-bg);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 24px;transition:transform .2s;
+}
+.r-card:hover{transform:translateY(-3px)}
+.r-stars{color:var(--orange);font-size:13px;letter-spacing:3px;margin-bottom:14px}
+.r-text{
+  font-size:13px;color:var(--grey);line-height:1.8;margin-bottom:18px;
+  font-style:italic;
+}
+.r-text::before{content:'«';color:var(--orange);font-style:normal;font-family:var(--ff-h);font-size:18px}
+.r-text::after{content:'»';color:var(--orange);font-style:normal;font-family:var(--ff-h);font-size:18px}
+.r-author{display:flex;align-items:center;gap:12px}
+.r-av{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--orange);color:white;
+  font-family:var(--ff-h);font-size:14px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.r-name{font-size:13px;font-weight:500;color:var(--brown);margin-bottom:1px}
+.r-meta{font-size:10px;color:var(--grey-lt)}
+
+/* ══ CTA ══ */
+.cta-sec{padding:0 48px 80px;background:var(--orange-bg)}
+.cta-box{
+  background:var(--brown);border-radius:28px;
+  padding:64px 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-box::before{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,98,30,.3) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cta-box::after{
+  content:'¡Hola!';
+  position:absolute;right:56px;bottom:16px;
+  font-family:var(--ff-h);font-size:100px;font-weight:900;font-style:italic;
+  color:rgba(255,255,255,.04);pointer-events:none;letter-spacing:-.04em;
+}
+.cta-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-lt);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cta-label::before{content:'';width:16px;height:1px;background:var(--orange-lt)}
+.cta-h2{font-family:var(--ff-h);font-size:clamp(28px,3.5vw,46px);font-weight:900;line-height:1.08;color:white;margin-bottom:12px;letter-spacing:-.025em}
+.cta-h2 em{font-style:italic;color:var(--orange-lt)}
+.cta-p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;max-width:360px}
+.cta-form{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.cta-inp{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  color:white;padding:14px 20px;border-radius:50px;
+  font-size:14px;font-family:var(--ff-b);outline:none;
+  transition:border-color .2s,background .2s;
+}
+.cta-inp:focus{border-color:rgba(245,98,30,.5);background:rgba(255,255,255,.12)}
+.cta-inp::placeholder{color:rgba(255,255,255,.3)}
+.cta-btn{
+  background:var(--orange);color:white;border:none;
+  padding:15px 32px;border-radius:50px;
+  font-size:14px;font-weight:500;font-family:var(--ff-b);
+  cursor:pointer;box-shadow:0 8px 28px rgba(245,98,30,.4);
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+.cta-btn:hover{background:#e0521a;transform:translateY(-2px);box-shadow:0 12px 36px rgba(245,98,30,.55)}
+.cta-note{font-size:11px;color:rgba(255,255,255,.25);text-align:center}
+
+/* ══ FAQ ══ */
+.faq-sec{padding:80px 48px;background:white}
+.faq-cols{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.faq-item{
+  background:var(--orange-bg);padding:22px 26px;
+  border-bottom:1px solid var(--border);cursor:pointer;
+  transition:background .2s;
+}
+.faq-item:hover{background:var(--orange-pale)}
+.faq-q{
+  font-size:14px;font-weight:500;color:var(--brown);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq-q::after{content:'+';color:var(--orange);font-size:20px;flex-shrink:0;line-height:1;transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{
+  font-size:12px;color:var(--grey);line-height:1.75;
+  max-height:0;overflow:hidden;transition:max-height .3s var(--ease);margin-top:0;
+}
+.faq-item.open .faq-a{max-height:160px;margin-top:10px}
+
+/* ══ FOOTER ══ */
+footer{
+  background:var(--brown);padding:56px 48px 36px;
+}
+.ft-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+  margin-bottom:48px;padding-bottom:40px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.ft-logo{
+  font-family:var(--ff-h);font-size:26px;font-weight:900;font-style:italic;
+  color:white;display:block;margin-bottom:12px;
+}
+.ft-logo em{color:var(--orange-lt);font-style:italic}
+.ft-desc{font-size:12px;color:rgba(255,255,255,.35);line-height:1.8;max-width:220px}
+.ft-col h4{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:14px;font-weight:400}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ft-col a{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.ft-col a:hover{color:rgba(255,255,255,.8)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.18)}
+.ft-socials{display:flex;gap:10px}
+.ft-soc{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.35);text-decoration:none;font-size:13px;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.ft-soc:hover{border-color:var(--orange-lt);color:var(--orange-lt);background:rgba(245,98,30,.1)}
+
+/* ══ REVEAL ══ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rv1{transition-delay:.1s}.rv2{transition-delay:.2s}.rv3{transition-delay:.3s}
+.rv4{transition-delay:.4s}.rv5{transition-delay:.5s}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;padding-bottom:64px}
+  .hero-right{order:-1;max-height:340px}
+  .hero-illus{max-width:300px;margin:0 auto}
+  .why-sec,.how-sec{grid-template-columns:1fr}
+  .why-illus,.how-illus{text-align:center}
+  .courses-grid,.teachers-grid,.reviews-grid{grid-template-columns:1fr 1fr}
+  .cta-box{grid-template-columns:1fr;padding:48px 40px}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  nav.scrolled{padding:11px 20px}
+  .nav-links,.nav-cta{display:none}
+  .nav-burger{display:flex}
+  .hero{padding:88px 20px 56px;gap:28px}
+  .hero-bubble{display:none}
+  .hero-dots{display:none}
+  section,.why-sec,.how-sec,.courses-sec,.teachers-sec,.reviews-sec,.faq-sec,.reviews-sec{padding:56px 20px!important}
+  .cta-sec{padding:0 20px 56px!important}
+  .courses-grid,.teachers-grid,.reviews-grid,.faq-cols{grid-template-columns:1fr}
+  .cta-box{padding:36px 24px!important}
+  .cta-box::after{display:none}
+  footer{padding:44px 20px 28px}
+  .ft-top{grid-template-columns:1fr 1fr;gap:24px}
+  .ft-bottom{flex-direction:column;gap:14px}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:clamp(36px,9vw,52px)}
+  .hero-btns{flex-direction:column}
+  .btn-main,.btn-out{justify-content:center}
+  .ft-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="toggleMenu()">✕</button>
+  <a href="#why" onclick="toggleMenu()">О школе</a>
+  <a href="#courses" onclick="toggleMenu()">Курсы</a>
+  <a href="#teachers" onclick="toggleMenu()">Учителя</a>
+  <a href="#reviews" onclick="toggleMenu()">Отзывы</a>
+  <a href="#cta" onclick="toggleMenu()" style="color:var(--orange)">Пробный урок</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Habla<em>mos</em></a>
+  <ul class="nav-links">
+    <li><a href="#why">О школе</a></li>
+    <li><a href="#courses">Курсы</a></li>
+    <li><a href="#teachers">Учителя</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Бесплатный урок</a>
+  <button class="nav-burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <!-- Декоративные точки -->
+  <div class="hero-dots">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Онлайн-школа испанского</div>
+    <h1 class="hero-h1">
+      <span class="h1-line">Говори</span>
+      <span class="h1-line">по-<em>испански</em></span>
+      <span class="h1-line">с <span class="h1-under">первого</span> урока</span>
+    </h1>
+    <p class="hero-sub">Живые уроки с преподавателями-носителями. Никаких скучных учебников — только разговорная практика и реальный результат.</p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-main">
+        Попробовать бесплатно
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#courses" class="btn-out">Смотреть курсы</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="h-stat-num">3 000<em>+</em></div><div class="h-stat-lbl">учеников</div></div>
+      <div><div class="h-stat-num">97<em>%</em></div><div class="h-stat-lbl">доходят до цели</div></div>
+      <div><div class="h-stat-num">20<em>+</em></div><div class="h-stat-lbl">преподавателей</div></div>
+    </div>
+  </div>
+
+  <!-- Иллюстрация Hero: девушка с книгой и пузырём речи -->
+  <div class="hero-right">
+    <div class="hero-illus">
+      <svg viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Фоновый круг -->
+        <circle cx="230" cy="250" r="190" fill="#FDDDC6" opacity=".5"/>
+        <!-- Тело девушки -->
+        <ellipse cx="230" cy="420" rx="68" ry="28" fill="#F5D0BC" opacity=".5"/>
+        <!-- Юбка -->
+        <path d="M170 360 Q230 410 290 360 L280 440 Q230 460 180 440 Z" fill="#F5621E"/>
+        <!-- Туловище -->
+        <rect x="200" y="270" width="60" height="95" rx="12" fill="#FF8C55"/>
+        <!-- Рукава -->
+        <ellipse cx="184" cy="300" rx="18" ry="38" rx="14" ry="40" fill="#FF8C55" transform="rotate(-12 184 300)"/>
+        <ellipse cx="276" cy="300" rx="14" ry="40" fill="#FF8C55" transform="rotate(12 276 300)"/>
+        <!-- Кисти рук -->
+        <circle cx="172" cy="336" r="13" fill="#FDDDC6"/>
+        <circle cx="288" cy="336" r="13" fill="#FDDDC6"/>
+        <!-- Книга -->
+        <rect x="174" y="320" width="112" height="72" rx="6" fill="white" stroke="#F5D0BC" stroke-width="2"/>
+        <rect x="174" y="320" width="56" height="72" rx="6" fill="#FFF0E8"/>
+        <line x1="230" y1="322" x2="230" y2="390" stroke="#F5D0BC" stroke-width="1.5"/>
+        <!-- Линии текста на книге -->
+        <line x1="188" y1="340" x2="218" y2="340" stroke="#C4A89A" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="188" y1="350" x2="214" y2="350" stroke="#C4A89A" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="188" y1="360" x2="220" y2="360" stroke="#C4A89A" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="244" y1="340" x2="274" y2="340" stroke="#F5D0BC" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="244" y1="350" x2="270" y2="350" stroke="#F5D0BC" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Шея -->
+        <rect x="218" y="255" width="24" height="24" rx="6" fill="#FDDDC6"/>
+        <!-- Голова -->
+        <circle cx="230" cy="230" r="50" fill="#FDDDC6"/>
+        <!-- Волосы -->
+        <path d="M180 218 Q185 165 230 160 Q275 165 280 218 Q268 195 230 192 Q192 195 180 218Z" fill="#3D1F0A"/>
+        <path d="M180 218 Q175 240 182 255" stroke="#3D1F0A" stroke-width="12" stroke-linecap="round"/>
+        <path d="M280 218 Q285 240 278 255" stroke="#3D1F0A" stroke-width="12" stroke-linecap="round"/>
+        <!-- Лицо -->
+        <ellipse cx="214" cy="234" rx="6" ry="7" fill="white"/>
+        <ellipse cx="246" cy="234" rx="6" ry="7" fill="white"/>
+        <circle cx="215" cy="235" r="4" fill="#3D1F0A"/>
+        <circle cx="247" cy="235" r="4" fill="#3D1F0A"/>
+        <circle cx="216" cy="234" r="1.5" fill="white"/>
+        <circle cx="248" cy="234" r="1.5" fill="white"/>
+        <!-- Улыбка -->
+        <path d="M216 252 Q230 264 244 252" stroke="#7A4010" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Румянец -->
+        <ellipse cx="205" cy="248" rx="8" ry="5" fill="#F5A080" opacity=".4"/>
+        <ellipse cx="255" cy="248" rx="8" ry="5" fill="#F5A080" opacity=".4"/>
+        <!-- Серьги -->
+        <circle cx="181" cy="233" r="5" fill="#FFD166"/>
+        <circle cx="279" cy="233" r="5" fill="#FFD166"/>
+        <!-- Пузырь речи -->
+        <rect x="292" y="110" width="130" height="70" rx="16" fill="#F5621E"/>
+        <polygon points="306,180 292,200 326,180" fill="#F5621E"/>
+        <text x="357" y="146" font-family="'Fraunces', serif" font-size="22" font-weight="900" font-style="italic" fill="white" text-anchor="middle">¡Hola!</text>
+        <text x="357" y="168" font-family="'DM Sans', sans-serif" font-size="11" fill="rgba(255,255,255,0.75)" text-anchor="middle">Привет!</text>
+        <!-- Декоративные звёздочки -->
+        <text x="82" y="185" font-size="22">⭐</text>
+        <text x="368" y="295" font-size="18">✨</text>
+        <text x="106" y="400" font-size="16">🌟</text>
+        <!-- Флаг Испании сбоку -->
+        <rect x="68" y="240" width="56" height="38" rx="6" fill="white" stroke="#F0D5C8" stroke-width="1.5"/>
+        <text x="96" y="266" font-size="20" text-anchor="middle">🇪🇸</text>
+      </svg>
+
+      <!-- Плашки вокруг -->
+      <div class="hero-bubble b1">
+        <span class="bubble-ico">🎯</span>
+        <span>Уровень A1 → C2</span>
+      </div>
+      <div class="hero-bubble b2">
+        <span class="bubble-ico">⏱</span>
+        <span>Уроки от 45 мин</span>
+      </div>
+      <div class="hero-bubble b3">
+        <span class="bubble-ico">🇪🇸</span>
+        <span>Носители языка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="m-item">Говори с первого урока <span class="m-dot"></span></span>
+    <span class="m-item">Преподаватели-носители <span class="m-dot"></span></span>
+    <span class="m-item">Разговорные клубы <span class="m-dot"></span></span>
+    <span class="m-item">Группы до 6 человек <span class="m-dot"></span></span>
+    <span class="m-item">Уровни A1 → C2 <span class="m-dot"></span></span>
+    <span class="m-item">Бесплатный пробный урок <span class="m-dot"></span></span>
+    <span class="m-item">Гибкое расписание <span class="m-dot"></span></span>
+    <span class="m-item">Сертификат DELE <span class="m-dot"></span></span>
+    <span class="m-item">Говори с первого урока <span class="m-dot"></span></span>
+    <span class="m-item">Преподаватели-носители <span class="m-dot"></span></span>
+    <span class="m-item">Разговорные клубы <span class="m-dot"></span></span>
+    <span class="m-item">Группы до 6 человек <span class="m-dot"></span></span>
+    <span class="m-item">Уровни A1 → C2 <span class="m-dot"></span></span>
+    <span class="m-item">Бесплатный пробный урок <span class="m-dot"></span></span>
+    <span class="m-item">Гибкое расписание <span class="m-dot"></span></span>
+    <span class="m-item">Сертификат DELE <span class="m-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══ ПОЧЕМУ МЫ ══ -->
+<div class="why-sec" id="why">
+  <div class="why-illus">
+    <!-- Иллюстрация: учитель у доски -->
+    <svg viewBox="0 0 360 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="180" cy="200" r="155" fill="var(--orange-pale)"/>
+      <!-- Доска -->
+      <rect x="40" y="80" width="280" height="160" rx="12" fill="#3D1F0A"/>
+      <rect x="52" y="92" width="256" height="136" rx="8" fill="#4A2810"/>
+      <!-- Текст на доске -->
+      <text x="180" y="136" font-family="'Fraunces',serif" font-size="26" font-weight="700" font-style="italic" fill="#F5621E" text-anchor="middle">¡Buenos días!</text>
+      <line x1="72" y1="155" x2="288" y2="155" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <text x="180" y="176" font-family="'DM Sans',sans-serif" font-size="13" fill="rgba(255,255,255,0.5)" text-anchor="middle">Доброе утро!</text>
+      <line x1="72" y1="190" x2="288" y2="190" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <!-- Подпорки доски -->
+      <rect x="95" y="240" width="8" height="40" rx="4" fill="#7A4010"/>
+      <rect x="257" y="240" width="8" height="40" rx="4" fill="#7A4010"/>
+      <!-- Учитель -->
+      <!-- Тело -->
+      <rect x="152" y="260" width="56" height="80" rx="10" fill="#2A9D8F"/>
+      <!-- Голова -->
+      <circle cx="180" cy="246" r="32" fill="#FDDDC6"/>
+      <!-- Волосы -->
+      <path d="M148 232 Q152 205 180 202 Q208 205 212 232 Q202 215 180 214 Q158 215 148 232Z" fill="#3D1F0A"/>
+      <!-- Лицо -->
+      <ellipse cx="168" cy="248" rx="5" ry="5.5" fill="white"/>
+      <ellipse cx="192" cy="248" rx="5" ry="5.5" fill="white"/>
+      <circle cx="169" cy="249" r="3.5" fill="#3D1F0A"/>
+      <circle cx="193" cy="249" r="3.5" fill="#3D1F0A"/>
+      <circle cx="170" cy="248" r="1.2" fill="white"/>
+      <circle cx="194" cy="248" r="1.2" fill="white"/>
+      <path d="M170 260 Q180 268 190 260" stroke="#7A4010" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Указка -->
+      <line x1="210" y1="255" x2="256" y2="200" stroke="#FFD166" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="256" cy="200" r="4" fill="#FFD166"/>
+      <!-- Декор -->
+      <text x="50" y="310" font-size="16">📚</text>
+      <text x="286" y="320" font-size="16">✏️</text>
+    </svg>
+  </div>
+
+  <div>
+    <div class="s-label reveal">Почему Hablamos</div>
+    <h2 class="s-h2 reveal">Мы делаем<br>иначе, чем <em>все</em></h2>
+    <div class="why-list">
+      <div class="why-item reveal rv1">
+        <div class="why-ico">🗣️</div>
+        <div>
+          <div class="why-text-title">Разговор с первого урока</div>
+          <div class="why-text-desc">Уже на первом занятии вы говорите. Никакой скучной теории перед практикой.</div>
+        </div>
+      </div>
+      <div class="why-item reveal rv2">
+        <div class="why-ico">🌍</div>
+        <div>
+          <div class="why-text-title">Носители из Испании и Латинской Америки</div>
+          <div class="why-text-desc">Живой акцент, настоящая культура и идиомы — не учебниковый язык.</div>
+        </div>
+      </div>
+      <div class="why-item reveal rv3">
+        <div class="why-ico">👥</div>
+        <div>
+          <div class="why-text-title">Мини-группы до 6 человек</div>
+          <div class="why-text-desc">Преподаватель знает каждого по имени. Вы не потеряетесь в толпе.</div>
+        </div>
+      </div>
+      <div class="why-item reveal rv4">
+        <div class="why-ico">🎯</div>
+        <div>
+          <div class="why-text-title">Программа под вашу цель</div>
+          <div class="why-text-desc">Путешествия, переезд, карьера, экзамены — строим маршрут именно для вас.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ КУРСЫ ══ -->
+<section class="courses-sec" id="courses">
+  <div class="s-label reveal">Программы</div>
+  <h2 class="s-h2 reveal">Найди свой<br><em>формат</em></h2>
+
+  <div class="courses-grid">
+    <div class="c-card reveal rv1">
+      <div class="c-badge">Мини-группа · до 6 чел.</div>
+      <div class="c-level">A1 — B2</div>
+      <div class="c-name">Групповые<br>занятия</div>
+      <div class="c-desc">Живое общение, практика с одногруппниками и активная разговорная работа на каждом уроке.</div>
+      <ul class="c-feats">
+        <li>2 урока в неделю по 60 мин</li>
+        <li>Разговорные клубы включены</li>
+        <li>Куратор на всём пути</li>
+      </ul>
+      <div class="c-price"><span class="c-amt">1 990</span><span class="c-per">₽ / мес</span></div>
+      <a href="#cta" class="btn-c">Попробовать бесплатно</a>
+    </div>
+
+    <div class="c-card hot reveal rv2">
+      <div class="c-badge">⭐ Популярный</div>
+      <div class="c-level">A1 — C2</div>
+      <div class="c-name">Индивидуальные<br>уроки</div>
+      <div class="c-desc">Максимальная эффективность. Программа только под вас, расписание — в любое удобное время.</div>
+      <ul class="c-feats">
+        <li>Персональная программа</li>
+        <li>Выбор преподавателя</li>
+        <li>Клубы бесплатно</li>
+        <li>Отчёт прогресса каждую неделю</li>
+      </ul>
+      <div class="c-price"><span class="c-amt">3 490</span><span class="c-per">₽ / урок</span><span class="c-old">4 200 ₽</span></div>
+      <a href="#cta" class="btn-c">Записаться на пробный</a>
+    </div>
+
+    <div class="c-card reveal rv3">
+      <div class="c-badge">Самостоятельно</div>
+      <div class="c-level">A1 — B1</div>
+      <div class="c-name">Видеокурс<br>онлайн</div>
+      <div class="c-desc">120+ видеоуроков, интерактивные задания, проверка ДЗ и сертификат по окончании.</div>
+      <ul class="c-feats">
+        <li>Доступ на 12 месяцев</li>
+        <li>Автоматическая проверка</li>
+        <li>Сертификат в конце</li>
+      </ul>
+      <div class="c-price"><span class="c-amt">9 900</span><span class="c-per">₽ / курс</span></div>
+      <a href="#cta" class="btn-c">Получить демо-доступ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ КАК РАБОТАЕТ ══ -->
+<div class="how-sec">
+  <div>
+    <div class="s-label reveal">Процесс</div>
+    <h2 class="s-h2 reveal">Четыре шага<br>до <em>первого разговора</em></h2>
+    <div class="how-steps">
+      <div class="h-step reveal rv1">
+        <div class="h-n">1</div>
+        <div class="h-body">
+          <div class="h-title">Пишете нам</div>
+          <div class="h-desc">Расскажите о цели — путешествия, переезд, экзамен. Никаких длинных анкет.</div>
+        </div>
+      </div>
+      <div class="h-step reveal rv2">
+        <div class="h-n">2</div>
+        <div class="h-body">
+          <div class="h-title">Бесплатный пробный урок</div>
+          <div class="h-desc">Знакомимся с преподавателем, определяем уровень и показываем формат.</div>
+        </div>
+      </div>
+      <div class="h-step reveal rv3">
+        <div class="h-n">3</div>
+        <div class="h-body">
+          <div class="h-title">Выбираете формат</div>
+          <div class="h-desc">Группа, индивидуально или видеокурс — в расписание, которое вписывается в вашу жизнь.</div>
+        </div>
+      </div>
+      <div class="h-step reveal rv4">
+        <div class="h-n">4</div>
+        <div class="h-body">
+          <div class="h-title">Говорите по-испански!</div>
+          <div class="h-desc">После первого урока уже есть что сказать. Через месяц — уверенность.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Иллюстрация: онлайн-урок -->
+  <div class="how-illus" style="text-align:center">
+    <svg viewBox="0 0 340 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="170" cy="210" r="150" fill="var(--peach)" opacity=".4"/>
+      <!-- Экран ноутбука -->
+      <rect x="50" y="90" width="240" height="160" rx="14" fill="#3D1F0A"/>
+      <rect x="62" y="102" width="216" height="136" rx="8" fill="#4A2810"/>
+      <!-- Видеозвонок на экране -->
+      <rect x="68" y="108" width="102" height="76" rx="6" fill="#FDDDC6"/>
+      <rect x="176" y="108" width="96" height="76" rx="6" fill="#2A9D8F"/>
+      <!-- Мини-персонаж 1 (ученик) -->
+      <circle cx="119" cy="130" r="16" fill="#FDDDC6"/>
+      <path d="M103 122 Q107 108 119 106 Q131 108 135 122" fill="#7A4010"/>
+      <ellipse cx="113" cy="133" rx="3.5" ry="4" fill="white"/>
+      <ellipse cx="125" cy="133" rx="3.5" ry="4" fill="white"/>
+      <circle cx="114" cy="134" r="2.5" fill="#3D1F0A"/>
+      <circle cx="126" cy="134" r="2.5" fill="#3D1F0A"/>
+      <path d="M113 143 Q119 148 125 143" stroke="#7A4010" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="102" y="153" width="34" height="20" rx="5" fill="#FF8C55"/>
+      <!-- Мини-персонаж 2 (учитель) -->
+      <circle cx="224" cy="130" r="16" fill="#FDDDC6"/>
+      <path d="M208 122 Q212 108 224 106 Q236 108 240 122" fill="#3D1F0A"/>
+      <ellipse cx="218" cy="133" rx="3.5" ry="4" fill="white"/>
+      <ellipse cx="230" cy="133" rx="3.5" ry="4" fill="white"/>
+      <circle cx="219" cy="134" r="2.5" fill="#3D1F0A"/>
+      <circle cx="231" cy="134" r="2.5" fill="#3D1F0A"/>
+      <path d="M218 143 Q224 149 230 143" stroke="#7A4010" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="208" y="153" width="34" height="20" rx="5" fill="#2A9D8F"/>
+      <!-- Тулбар -->
+      <rect x="68" y="190" width="204" height="36" rx="5" fill="#2D1608"/>
+      <circle cx="90" cy="208" r="7" fill="#F5621E"/>
+      <text x="90" y="212" font-size="8" text-anchor="middle" fill="white">🎤</text>
+      <circle cx="115" cy="208" r="7" fill="#2A9D8F"/>
+      <text x="115" y="212" font-size="8" text-anchor="middle" fill="white">📹</text>
+      <rect x="200" y="201" width="58" height="14" rx="7" fill="#F5621E"/>
+      <text x="229" y="211" font-size="8" text-anchor="middle" font-family="'DM Sans',sans-serif" fill="white">¡Hablemos!</text>
+      <!-- Подставка ноутбука -->
+      <rect x="140" y="250" width="60" height="8" rx="4" fill="#3D1F0A"/>
+      <rect x="110" y="258" width="120" height="6" rx="3" fill="#7A4010"/>
+      <!-- Кружка -->
+      <rect x="292" y="220" width="30" height="35" rx="6" fill="white" stroke="#F0D5C8" stroke-width="1.5"/>
+      <path d="M322 230 Q334 230 334 242 Q334 254 322 254" stroke="#F0D5C8" stroke-width="2" fill="none"/>
+      <text x="307" y="241" font-size="10" text-anchor="middle">☕</text>
+      <!-- Тетрадь -->
+      <rect x="30" y="240" width="44" height="56" rx="5" fill="#FFD166"/>
+      <rect x="30" y="240" width="8" height="56" rx="4" fill="#F5621E"/>
+      <line x1="44" y1="256" x2="66" y2="256" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="44" y1="265" x2="64" y2="265" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="44" y1="274" x2="68" y2="274" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Пузыри речи -->
+      <rect x="60" y="48" width="90" height="32" rx="10" fill="white" stroke="#F0D5C8" stroke-width="1.5"/>
+      <polygon points="80,80 70,92 95,80" fill="white" stroke="#F0D5C8" stroke-width="1.5"/>
+      <text x="105" y="68" font-family="'DM Sans',sans-serif" font-size="11" fill="#3D1F0A" text-anchor="middle">Hola! ¿Cómo</text>
+      <text x="105" y="80" font-family="'DM Sans',sans-serif" font-size="11" fill="#3D1F0A" text-anchor="middle">estás? 😊</text>
+      <rect x="190" y="30" width="100" height="32" rx="10" fill="#F5621E"/>
+      <polygon points="222,62 240,74 250,62" fill="#F5621E"/>
+      <text x="240" y="50" font-family="'DM Sans',sans-serif" font-size="11" fill="white" text-anchor="middle">¡Muy bien,</text>
+      <text x="240" y="62" font-family="'DM Sans',sans-serif" font-size="11" fill="white" text-anchor="middle">gracias! 🎉</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ══ УЧИТЕЛЯ ══ -->
+<section class="teachers-sec" id="teachers">
+  <div class="s-label reveal">Команда</div>
+  <h2 class="s-h2 reveal">Преподаватели,<br>которые <em>вдохновляют</em></h2>
+
+  <div class="teachers-grid">
+    <!-- Учитель 1 -->
+    <div class="t-card reveal rv1">
+      <div class="t-img" style="background:linear-gradient(160deg,#FDDDC6,#FFF0E8)">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Тело -->
+          <ellipse cx="100" cy="195" rx="55" ry="20" fill="#F5D0BC" opacity=".4"/>
+          <rect x="65" y="130" width="70" height="75" rx="12" fill="#F5621E"/>
+          <!-- Рукава -->
+          <ellipse cx="52" cy="148" rx="14" ry="35" fill="#F5621E" transform="rotate(-8 52 148)"/>
+          <ellipse cx="148" cy="148" rx="14" ry="35" fill="#F5621E" transform="rotate(8 148 148)"/>
+          <circle cx="42" cy="178" r="11" fill="#FDDDC6"/>
+          <circle cx="158" cy="178" r="11" fill="#FDDDC6"/>
+          <!-- Голова -->
+          <circle cx="100" cy="98" r="42" fill="#FDDDC6"/>
+          <!-- Волосы тёмные -->
+          <path d="M58 88 Q62 50 100 46 Q138 50 142 88 Q130 66 100 63 Q70 66 58 88Z" fill="#3D1F0A"/>
+          <!-- Пучок -->
+          <ellipse cx="100" cy="46" rx="18" ry="14" fill="#3D1F0A"/>
+          <path d="M82 46 Q100 38 118 46" stroke="#3D1F0A" stroke-width="3"/>
+          <!-- Лицо -->
+          <ellipse cx="87" cy="100" rx="5.5" ry="6" fill="white"/>
+          <ellipse cx="113" cy="100" rx="5.5" ry="6" fill="white"/>
+          <circle cx="88" cy="101" r="4" fill="#3D1F0A"/>
+          <circle cx="114" cy="101" r="4" fill="#3D1F0A"/>
+          <circle cx="89" cy="100" r="1.4" fill="white"/>
+          <circle cx="115" cy="100" r="1.4" fill="white"/>
+          <path d="M87 114 Q100 122 113 114" stroke="#7A4010" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="79" cy="110" rx="7" ry="4" fill="#F5A080" opacity=".45"/>
+          <ellipse cx="121" cy="110" rx="7" ry="4" fill="#F5A080" opacity=".45"/>
+          <!-- Серьги-кольца -->
+          <circle cx="59" cy="100" r="5" stroke="#FFD166" stroke-width="2" fill="none"/>
+          <circle cx="141" cy="100" r="5" stroke="#FFD166" stroke-width="2" fill="none"/>
+          <!-- Флаг -->
+          <text x="88" y="175" font-size="18">🇪🇸</text>
+        </svg>
+      </div>
+      <div class="t-body">
+        <div class="t-name">Мария Гарсия</div>
+        <div class="t-role">Носитель · Мадрид, Испания</div>
+        <div class="t-desc">Лингвист, преподаёт с 2015 года. Специализация — разговорный испанский и DELE.</div>
+        <div class="t-tags">
+          <span class="t-tag">Разговорный</span>
+          <span class="t-tag">DELE C1/C2</span>
+          <span class="t-tag">Кастильский</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Учитель 2 -->
+    <div class="t-card reveal rv2">
+      <div class="t-img" style="background:linear-gradient(160deg,#E8F7F5,#FDDDC6)">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="195" rx="55" ry="20" fill="#C4A89A" opacity=".3"/>
+          <rect x="65" y="130" width="70" height="75" rx="12" fill="#2A9D8F"/>
+          <ellipse cx="52" cy="148" rx="14" ry="35" fill="#2A9D8F" transform="rotate(-8 52 148)"/>
+          <ellipse cx="148" cy="148" rx="14" ry="35" fill="#2A9D8F" transform="rotate(8 148 148)"/>
+          <circle cx="42" cy="178" r="11" fill="#FDDDC6"/>
+          <circle cx="158" cy="178" r="11" fill="#FDDDC6"/>
+          <!-- Голова -->
+          <circle cx="100" cy="98" r="42" fill="#FDDDC6"/>
+          <!-- Волосы светлые -->
+          <path d="M58 88 Q62 50 100 46 Q138 50 142 88 Q130 66 100 63 Q70 66 58 88Z" fill="#7A4010"/>
+          <path d="M58 88 Q55 110 60 125" stroke="#7A4010" stroke-width="10" stroke-linecap="round"/>
+          <path d="M142 88 Q145 110 140 125" stroke="#7A4010" stroke-width="10" stroke-linecap="round"/>
+          <!-- Борода лёгкая -->
+          <path d="M80 116 Q100 130 120 116 Q115 126 100 128 Q85 126 80 116Z" fill="#C4A89A" opacity=".5"/>
+          <!-- Лицо -->
+          <ellipse cx="87" cy="100" rx="5.5" ry="6" fill="white"/>
+          <ellipse cx="113" cy="100" rx="5.5" ry="6" fill="white"/>
+          <circle cx="88" cy="101" r="4" fill="#3D1F0A"/>
+          <circle cx="114" cy="101" r="4" fill="#3D1F0A"/>
+          <circle cx="89" cy="100" r="1.4" fill="white"/>
+          <circle cx="115" cy="100" r="1.4" fill="white"/>
+          <path d="M88 113 Q100 120 112 113" stroke="#7A4010" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Очки -->
+          <rect x="79" y="94" width="15" height="12" rx="4" stroke="#3D1F0A" stroke-width="1.5" fill="none"/>
+          <rect x="105" y="94" width="15" height="12" rx="4" stroke="#3D1F0A" stroke-width="1.5" fill="none"/>
+          <line x1="94" y1="100" x2="105" y2="100" stroke="#3D1F0A" stroke-width="1.5"/>
+          <text x="88" y="175" font-size="18">🇷🇺</text>
+        </svg>
+      </div>
+      <div class="t-body">
+        <div class="t-name">Алексей Воронов</div>
+        <div class="t-role">Русскоязычный преподаватель</div>
+        <div class="t-desc">Жил в Барселоне 5 лет, DELE C2. Объясняет грамматику простым языком.</div>
+        <div class="t-tags">
+          <span class="t-tag">С нуля</span>
+          <span class="t-tag">Грамматика</span>
+          <span class="t-tag">Бизнес</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Учитель 3 -->
+    <div class="t-card reveal rv3">
+      <div class="t-img" style="background:linear-gradient(160deg,#FFF0E8,#FDDDC6)">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="195" rx="55" ry="20" fill="#F5D0BC" opacity=".4"/>
+          <rect x="65" y="130" width="70" height="75" rx="12" fill="#FFD166"/>
+          <ellipse cx="52" cy="148" rx="14" ry="35" fill="#FFD166" transform="rotate(-8 52 148)"/>
+          <ellipse cx="148" cy="148" rx="14" ry="35" fill="#FFD166" transform="rotate(8 148 148)"/>
+          <circle cx="42" cy="178" r="11" fill="#FDDDC6"/>
+          <circle cx="158" cy="178" r="11" fill="#FDDDC6"/>
+          <!-- Голова -->
+          <circle cx="100" cy="98" r="42" fill="#FDDDC6"/>
+          <!-- Волосы тёмные длинные -->
+          <path d="M58 88 Q62 50 100 46 Q138 50 142 88 Q130 60 100 57 Q70 60 58 88Z" fill="#3D1F0A"/>
+          <path d="M58 88 Q50 120 55 145" stroke="#3D1F0A" stroke-width="14" stroke-linecap="round"/>
+          <path d="M142 88 Q150 120 145 145" stroke="#3D1F0A" stroke-width="14" stroke-linecap="round"/>
+          <!-- Лицо -->
+          <ellipse cx="87" cy="100" rx="5.5" ry="6" fill="white"/>
+          <ellipse cx="113" cy="100" rx="5.5" ry="6" fill="white"/>
+          <circle cx="88" cy="101" r="4" fill="#3D1F0A"/>
+          <circle cx="114" cy="101" r="4" fill="#3D1F0A"/>
+          <circle cx="89" cy="100" r="1.4" fill="white"/>
+          <circle cx="115" cy="100" r="1.4" fill="white"/>
+          <path d="M87 113 Q100 122 113 113" stroke="#7A4010" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="79" cy="110" rx="7" ry="4" fill="#F5A080" opacity=".5"/>
+          <ellipse cx="121" cy="110" rx="7" ry="4" fill="#F5A080" opacity=".5"/>
+          <text x="88" y="175" font-size="18">🇦🇷</text>
+        </svg>
+      </div>
+      <div class="t-body">
+        <div class="t-name">Карина Лопес</div>
+        <div class="t-role">Носитель · Буэнос-Айрес</div>
+        <div class="t-desc">Магистр лингвистики, специалист по латиноамериканскому испанскому. Ведёт разговорные клубы.</div>
+        <div class="t-tags">
+          <span class="t-tag">Латиноамериканский</span>
+          <span class="t-tag">Культура</span>
+          <span class="t-tag">Клубы</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ОТЗЫВЫ ══ -->
+<section class="reviews-sec" id="reviews">
+  <div class="s-label reveal">Отзывы</div>
+  <h2 class="s-h2 reveal">Они уже<br><em>говорят</em></h2>
+  <div class="reviews-grid">
+    <div class="r-card reveal rv1">
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">Через 3 месяца уехала в Барселону и понимала 80% разговоров. Раньше боялась открыть рот — теперь сама завожу беседу!</div>
+      <div class="r-author">
+        <div class="r-av">А</div>
+        <div><div class="r-name">Анна К.</div><div class="r-meta">Уровень B1 · Путешествия</div></div>
+      </div>
+    </div>
+    <div class="r-card reveal rv2">
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">Сдал DELE B2 с первого раза. Алексей объяснял субхунтиво так, что я наконец понял. После трёх других школ — небо и земля.</div>
+      <div class="r-author">
+        <div class="r-av">М</div>
+        <div><div class="r-name">Михаил Р.</div><div class="r-meta">Экзамен DELE B2</div></div>
+      </div>
+    </div>
+    <div class="r-card reveal rv3">
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">Занималась с Марией — просто восторг. Уже смотрю сериалы без субтитров, это казалось нереальным ещё год назад!</div>
+      <div class="r-author">
+        <div class="r-av">Е</div>
+        <div><div class="r-name">Елена В.</div><div class="r-meta">Уровень B2 · Сериалы без субтитров</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<div class="cta-sec" id="cta">
+  <div class="cta-box">
+    <div>
+      <div class="cta-label">Начните сегодня</div>
+      <h2 class="cta-h2">Первый урок —<br><em>бесплатно</em></h2>
+      <p class="cta-p">Познакомьтесь с преподавателем и убедитесь, что наш формат вам подходит. Без обязательств.</p>
+    </div>
+    <div class="cta-form">
+      <input class="cta-inp" type="text" placeholder="Ваше имя">
+      <input class="cta-inp" type="tel" placeholder="Телефон или Telegram">
+      <button class="cta-btn" id="ctaBtn">Записаться на урок →</button>
+      <div class="cta-note">Свяжемся в течение 15 минут · Без спама</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FAQ ══ -->
+<section class="faq-sec" id="faq">
+  <div class="s-label reveal">Вопросы</div>
+  <h2 class="s-h2 reveal">Часто<br><em>спрашивают</em></h2>
+  <div class="faq-cols">
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Нужен ли опыт изучения испанского?</div>
+      <div class="faq-a">Совсем нет. Начинаем с нуля — первый урок понятный и интересный, даже если вы не знаете ни слова.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Можно ли перенести или пропустить урок?</div>
+      <div class="faq-a">Да, за 12 часов. Пропущенный урок переносится автоматически — уроки не сгорают.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Как проходят онлайн-уроки?</div>
+      <div class="faq-a">Через Zoom или Google Meet. Достаточно браузера. Материалы приходят на почту заранее.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Через сколько я смогу разговаривать?</div>
+      <div class="faq-a">Первые фразы — уже на первом уроке. Поддержать разговор — через 1–2 месяца. Свободно — через 6–12 месяцев.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Можно ли выбрать преподавателя?</div>
+      <div class="faq-a">Да. После пробного урока выбираете любого или меняете — без доплат и объяснений.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Есть ли рассрочка?</div>
+      <div class="faq-a">Да — помесячно, пакетами (4, 8, 16 уроков) или разовые занятия. Пакеты дешевле до 25%.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <span class="ft-logo">Habla<em>mos</em></span>
+      <p class="ft-desc">Онлайн-школа испанского языка. Говорите с первого урока — с носителями и опытными преподавателями.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Курсы</h4>
+      <ul>
+        <li><a href="#courses">Групповые занятия</a></li>
+        <li><a href="#courses">Индивидуально</a></li>
+        <li><a href="#courses">Видеокурс</a></li>
+        <li><a href="#">Разговорный клуб</a></li>
+        <li><a href="#">Подготовка к DELE</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>О школе</h4>
+      <ul>
+        <li><a href="#why">Почему Hablamos</a></li>
+        <li><a href="#teachers">Преподаватели</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Контакты</h4>
+      <ul>
+        <li><a href="mailto:info@hablamos.ru">info@hablamos.ru</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="#">ВКонтакте</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">© 2026 Hablamos · Онлайн-школа испанского языка</div>
+    <div class="ft-socials">
+      <a href="#" class="ft-soc">✈</a>
+      <a href="#" class="ft-soc">В</a>
+      <a href="#" class="ft-soc">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
+
+// Scroll reveal
+const obs = new IntersectionObserver(e => e.forEach(el => {
+  if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target)}
+}), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// FAQ
+function toggleFaq(item){
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if(!open) item.classList.add('open');
+}
+
+// Mobile menu
+function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open')}
+
+// CTA form
+document.getElementById('ctaBtn').addEventListener('click', function(){
+  const inputs = document.querySelectorAll('.cta-inp');
+  const name = inputs[0].value.trim(), contact = inputs[1].value.trim();
+  if(!name||!contact){
+    this.textContent='Заполните поля ↑';
+    setTimeout(()=>this.textContent='Записаться на урок →',2000);
+    return;
+  }
+  this.textContent='✓ Отправлено! Свяжемся скоро';
+  this.style.background='#2A9D8F';this.disabled=true;
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  })
+});
+</script>
+</body>
+</html>
